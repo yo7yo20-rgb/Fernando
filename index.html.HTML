@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revisión Pre-Compra | Especialista VOLVO</title>
+    <style>
+        /* Paleta de Colores de Confianza */
+        :root {
+            --primary-blue: #00457C; /* Azul corporativo: Rigor y Confianza */
+            --accent-blue: #0075C9; /* Azul brillante: Acción y Transparencia */
+            --trust-green: #10B981; /* Verde: Seguridad y Aprobación */
+            --bg-light: #F8FAFC; /* Fondo suave para destacar las tarjetas */
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B; /* Texto principal oscuro para legibilidad */
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-dark); 
+            margin: 0; 
+            padding: 0; 
+            background-color: var(--bg-light); 
+            font-weight: 400; 
+            scroll-behavior: smooth;
+        }
+
+        .container { max-width: 900px; margin: auto; padding: 0 24px; }
+        h1, h2, h3, h4 { font-weight: 600; color: var(--primary-blue); margin-top: 0; }
+        
+        /* Navegación Interactiva y Fija */
+        nav { 
+            padding: 20px 0; 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border); 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+        .logo { font-size: 1.2em; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--primary-blue); display: flex; align-items: center; gap: 8px;}
+        .logo::before { content: '🛡️'; font-size: 1.2em; } /* Icono de escudo para dar confianza */
+        .nav-btn { 
+            font-size: 0.9em; font-weight: 600; text-decoration: none; color: var(--accent-blue); 
+            border: 2px solid var(--accent-blue); padding: 8px 20px; border-radius: 6px; 
+            transition: all 0.3s ease; 
+        }
+        .nav-btn:hover { background-color: var(--accent-blue); color: #fff; box-shadow: 0 4px 12px rgba(0, 117, 201, 0.2); }
+
+        /* Hero Minimalista y Confiable */
+        .hero { padding: 100px 0 80px; text-align: center; background: linear-gradient(180deg, #fff 0%, var(--bg-light) 100%); }
+        .hero h1 { font-size: 3.2em; margin-bottom: 20px; letter-spacing: -1px; line-height: 1.15; color: var(--primary-blue); }
+        .hero p { font-size: 1.2em; color: var(--text-muted); max-width: 650px; margin: 0 auto 40px; }
+        
+        .btn-main { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue)); 
+            color: #fff; padding: 16px 36px; text-decoration: none; font-size: 1.05em; 
+            border-radius: 8px; font-weight: 600; transition: all 0.3s ease; 
+            display: inline-block; cursor: pointer; border: none; 
+            box-shadow: 0 4px 15px rgba(0, 69, 124, 0.2);
+        }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 69, 124, 0.3); }
+
+        /* Alerta de Experto (Transmite Honestidad) */
+        .alerta { 
+            border-left: 4px solid var(--accent-blue); padding: 24px; 
+            background-color: var(--card-bg); margin: 0 auto 80px; max-width: 700px; 
+            font-size: 1.05em; color: var(--text-muted); border-radius: 0 8px 8px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            display: flex; gap: 16px; align-items: flex-start;
+        }
+        .alerta::before { content: '💡'; font-size: 1.8em; }
+        .alerta strong { color: var(--primary-blue); display: block; margin-bottom: 8px; font-size: 1.1em; }
+
+        /* Servicios Interactivos (Acordeón) */
+        .servicios { margin-bottom: 100px; background: var(--card-bg); padding: 60px 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .servicios h2 { text-align: center; margin-bottom: 40px; font-size: 2.2em; }
+        details { border-bottom: 1px solid var(--border); transition: all 0.3s ease; }
+        summary { 
+            font-size: 1.2em; font-weight: 600; padding: 24px 0; cursor: pointer; 
+            list-style: none; display: flex; justify-content: space-between; align-items: center; 
+            color: var(--primary-blue); transition: color 0.3s ease; 
+        }
+        summary:hover { color: var(--accent-blue); }
+        summary::-webkit-details-marker { display: none; }
+        summary:after { 
+            content: '+'; font-size: 1.5em; font-weight: 300; 
+            transition: transform 0.4s ease, color 0.3s; 
+            background: var(--bg-light); width: 36px; height: 36px; 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+        }
+        details[open] summary:after { transform: rotate(45deg); background: var(--primary-blue); color: white; }
+        details[open] summary { color: var(--text-dark); }
+        
+        .details-content { padding: 0 0 30px 0; color: var(--text-muted); animation: slideDown 0.4s ease forwards; }
+        .details-content p strong { color: var(--text-dark); font-weight: 600; }
+        .details-content a { 
+            color: var(--accent-blue); font-weight: 600; margin-top: 15px; display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none; border-bottom: 2px solid transparent; transition: all 0.3s ease; 
+        }
+        .details-content a:hover { border-color: var(--accent-blue); gap: 12px; }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Checklist con efecto Hover Avanzado */
+        .checklist-section { padding: 80px 0; }
+        .checklist-section h2 { text-align: center; margin-bottom: 50px; font-size: 2.2em; }
+        .grid-checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        
+        .check-item { 
+            padding: 30px 24px; background: var(--card-bg); border: 1px solid var(--border); 
+            border-radius: 12px; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+            position: relative; overflow: hidden;
+        }
+        .check-item:hover { 
+            border-color: var(--accent-blue); transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(0, 117, 201, 0.08); 
+        }
+        .check-item h4 { margin: 0 0 12px 0; font-size: 1.15em; display: flex; align-items: center; gap: 10px; }
+        .check-item h4::before { 
+            content: '✓'; color: var(--trust-green); font-weight: bold; font-size: 1.2em; 
+            background: rgba(16, 185, 129, 0.1); width: 28px; height: 28px; 
+            display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .check-item p { margin: 0; font-size: 0.95em; color: var(--text-muted); line-height: 1.5; }
+
+        /* Marcas (Interactivas) */
+        .marcas { padding: 80px 0; text-align: center; background: var(--card-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .marcas h3 { font-size: 0.9em; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); margin-bottom: 40px; }
+        .logos { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; }
+        .logos span { 
+            font-size: 1.8em; font-weight: 800; color: #cbd5e1; 
+            transition: all 0.3s ease; cursor: default; filter: grayscale(100%);
+        }
+        .logos span:hover { color: var(--primary-blue); filter: grayscale(0%); transform: scale(1.05); }
+
+        /* Formulario de Contacto Interactivo */
+        .contacto-form-section { margin: 80px auto; padding: 50px; background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
+        .contacto-form-section h2 { text-align: center; margin-bottom: 10px; font-size: 2em; }
+        .contacto-form-section > p { text-align: center; color: var(--text-muted); margin-bottom: 30px; }
+        .contacto-form-section form { display: flex; flex-direction: column; gap: 20px; max-width: 600px; margin: 0 auto; }
+        
+        .contacto-form-section textarea { 
+            padding: 16px; border: 2px solid var(--border); border-radius: 8px; 
+            font-family: inherit; resize: vertical; font-size: 1em; color: var(--text-dark);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .contacto-form-section textarea:focus { 
+            outline: none; border-color: var(--accent-blue); 
+            box-shadow: 0 0 0 4px rgba(0, 117, 201, 0.1); 
+        }
+
+        /* Footer */
+        footer { text-align: center; padding: 60px 20px; background: var(--primary-blue); color: white; }
+        footer p { color: rgba(255,255,255,0.8); margin-bottom: 24px; font-size: 1.1em; }
+        footer .btn-main { background: white; color: var(--primary-blue); }
+        footer .btn-main:hover { background: var(--bg-light); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div class="logo">Taller Especialista</div>
+            <a href="#contacto-form" class="nav-btn">Consultar Cita</a>
+        </div>
+    </nav>
+
+    <section class="hero container">
+        <h1>Tranquilidad total al comprar tu próximo coche</h1>
+        <p>Revisión exhaustiva pre-compra, análisis de baterías y peritajes oficiales. Detectamos vicios ocultos antes de que firmes para que inviertas sobre seguro.</p>
+        <a href="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com?subject=Solicitud%20de%20cita%20-%20Revisión%20Pre-Compra" class="btn-main">Solicitar revisión ahora</a>
+    </section>
+
+    <div class="container">
+        <div class="alerta">
+            <div>
+                <strong>Un consejo de nuestros expertos</strong>
+                Desconfía siempre de los vendedores que no quieran llevar el coche a un taller independiente para hacerle una revisión. Un vendedor honesto y transparente no tendrá nada que ocultar.
+            </div>
+        </div>
+    </div>
+
+    <section class="servicios container">
+        <h2>Nuestros servicios de inspección</h2>
+        
+        <details>
+            <summary>¿Vas a comprar un coche eléctrico o híbrido?</summary>
+            <div class="details-content">
+                <p>Si estás pensando comprar un coche nuevo eléctrico o híbrido enchufable o ya tienes uno, es muy importante realizar un informe de la batería de tracción. <strong>En caso de tener algún defecto, la avería puede superar el valor del coche, así que no te la juegues.</strong> Llámanos y realizaremos un test de salud especializado para que puedas disfrutar tranquilo de tu nuevo coche desde el primer kilómetro.</p>
+                <a href="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com?subject=Consultar%20disponibilidad%20-%20Revisión%20Eléctrico/Híbrido">Consultar disponibilidad <span>→</span></a>
+            </div>
+        </details>
+
+        <details>
+            <summary>¿Vas a comprar un coche usado y tienes dudas?</summary>
+            <div class="details-content">
+                <p>Lo mejor es que nos llames antes de comprarlo para evitar sustos costosos. <strong>Desconfía de vendedores que no quieran llevarlo a un taller para hacer una revisión.</strong> Y si ya lo has comprado, ven cuanto antes al taller: realizamos una inspección para detectar todos los vicios ocultos que pueda tener el coche y que puedas reclamar al vendedor a tiempo.</p>
+                <a href="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com?subject=Consultar%20disponibilidad%20-%20Revisión%20vicios%20ocultos">Consultar disponibilidad <span>→</span></a>
+            </div>
+        </details>
+
+        <details>
+            <summary>¿Te han estafado con la compra de un vehículo?</summary>
+            <div class="details-content">
+                <p>Lo primero es llamarnos y acudir cuanto antes al taller. <strong>Es necesario hacer un informe técnico y una peritación oficial de inmediato</strong> para conseguir disolver tu contrato o llegar a un acuerdo para que el vendedor asuma todos los desperfectos. Necesitas un coche que te dé seguridad, y nosotros estamos aquí para respaldarte legal y mecánicamente.</p>
+                <a href="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com?subject=Consultar%20disponibilidad%20-%20Peritaje%20por%20estafa">Consultar disponibilidad <span>→</span></a>
+            </div>
+        </details>
+    </section>
+
+    <section class="checklist-section bg-light">
+        <div class="container">
+            <h2>Auditoría técnica de 60 puntos</h2>
+            <div class="grid-checklist">
+                <div class="check-item">
+                    <h4>Diagnosis electrónica</h4>
+                    <p>Conexión de máquina oficial para la detección de fallos borrados y ocultos en el sistema informático del vehículo.</p>
+                </div>
+                <div class="check-item">
+                    <h4>Estado mecánico</h4>
+                    <p>Revisión profunda y milimétrica del comportamiento del motor, caja de cambios y transmisiones.</p>
+                </div>
+                <div class="check-item">
+                    <h4>Inspección en elevador</h4>
+                    <p>Comprobación en altura de fugas de líquidos, estado de los bajos, sistema de escape y óxidos estructurales.</p>
+                </div>
+                <div class="check-item">
+                    <h4>Seguridad activa</h4>
+                    <p>Análisis exhaustivo de holguras en suspensión, dirección y desgaste real de los discos y pastillas de freno.</p>
+                </div>
+                <div class="check-item">
+                    <h4>Integridad estructural</h4>
+                    <p>Búsqueda y detección de accidentes previos severos que hayan sido mal reparados o encubiertos.</p>
+                </div>
+                <div class="check-item">
+                    <h4>Prueba dinámica</h4>
+                    <p>Test en carretera llevado a cabo por nuestros técnicos especialistas para comprobar rumorosidad y comportamiento real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="marcas">
+        <div class="container">
+            <h3>Especialistas en vehículos premium</h3>
+            <div class="logos">
+                <span>VOLVO</span>
+                <span>POLESTAR</span>
+                <span>LYNK & CO</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="contacto-form">
+        <div class="contacto-form-section">
+            <h2>Consulta nuestra disponibilidad</h2>
+            <p>Envíanos los detalles del vehículo que quieres revisar y te contestaremos rápidamente.</p>
+            <form action="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com" method="GET" enctype="text/plain">
+                <input type="hidden" name="subject" value="Consulta de disponibilidad - Revisión Pre-Compra">
+                <textarea name="body" rows="5" placeholder="Hola, me gustaría saber vuestra disponibilidad para revisar un coche (indica marca, modelo y año si es posible)..." required></textarea>
+                <button type="submit" class="btn-main">Enviar correo de consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>¿Necesitas un coche que te dé seguridad de verdad? Nosotros estamos para ayudarte a decidir.</p>
+            <a href="mailto:fernandorosael.fernandez@alumnos.maristaschamberi.com?subject=Información%20General" class="btn-main">Contactar con el taller</a>
+        </div>
+    </footer>
+
+</body>
+</html>
